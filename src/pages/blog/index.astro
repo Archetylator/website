@@ -1,0 +1,104 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { formatDate, t } from "../../i18n";
+import { excerpt, getPosts, type Post } from "../../posts";
+
+const lang = "pl";
+const s = t[lang];
+const posts = await getPosts();
+
+const years = new Map<number, Post[]>();
+for (const post of posts) {
+  const year = post.data.date.getUTCFullYear();
+  years.set(year, [...(years.get(year) ?? []), post]);
+}
+---
+
+<Layout lang={lang} title={s.blog} description={s.blogIntro}>
+  <div class="page">
+    <div class="col">
+      <header>
+        <Breadcrumb lang={lang} current={s.blog} heading />
+        <p class="intro">{s.blogIntro}</p>
+      </header>
+
+      {
+        [...years].map(([year, yearPosts]) => (
+          <section aria-label={String(year)}>
+            <div class="mono muted year">{year}</div>
+            {yearPosts.map((post) => (
+              <article>
+                <a class="title" href={`/blog/${post.id}`}>{post.data.title}</a>
+                <p class="muted desc">{excerpt(post, 140)}</p>
+                <time class="mono muted date" datetime={formatDate(post.data.date)}>{formatDate(post.data.date)}</time>
+              </article>
+            ))}
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .page { padding: 80px 24px; }
+
+  .col {
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .intro {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .year { font-size: 13px; }
+
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .title {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .title:hover { text-decoration: underline; }
+
+  .desc {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .date { font-size: 12px; }
+
+  @media (max-width: 600px) {
+    .page { padding: 40px 20px 64px; }
+    .col { gap: 56px; }
+    .intro { font-size: 24px; }
+  }
+</style>

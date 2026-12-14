@@ -1,35 +1,147 @@
 ---
-import { getCollection, render } from "astro:content";
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { formatDate, t } from "../../i18n";
+import { excerpt, getPosts, type Post } from "../../posts";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
+  const posts = await getPosts();
   return posts.map((post) => ({
     params: { slug: post.id },
     props: { post },
   }));
 }
 
-const { post } = Astro.props;
+const { post } = Astro.props as { post: Post };
 const { Content } = await render(post);
-const lang = post.data.lang ?? "pl";
-const backHref = lang === "en" ? "/en/" : lang === "bg" ? "/bg/" : "/";
-const backLabel = lang === "en" ? "← back" : lang === "bg" ? "← назад" : "← powrót";
+const lang = post.data.lang;
 ---
 
-<BaseLayout title={post.data.title} lang={lang}>
-  <article>
-    <h1>{post.data.title}</h1>
-    <p class="post-meta">
-      <time datetime={post.data.date.toISOString().slice(0, 10)}>
-        {post.data.date.toISOString().slice(0, 10)}
-      </time>
-    </p>
-    {post.data.description && (
-      <p class="post-description">{post.data.description}</p>
-    )}
-    <hr />
-    <Content />
-  </article>
-  <a class="back-link" href={backHref}>{backLabel}</a>
-</BaseLayout>
+<Layout lang={lang} title={post.data.title} description={excerpt(post, 160)}>
+  <div class="page">
+    <article>
+      <Breadcrumb lang={lang} current={t[lang].blog} href="/blog" />
+
+      <header>
+        <h1>{post.data.title}</h1>
+        {post.data.description && <p class="muted lede">{post.data.description}</p>}
+        <time class="mono muted date" datetime={formatDate(post.data.date)}>{formatDate(post.data.date)}</time>
+      </header>
+
+      <div class="content">
+        <Content />
+      </div>
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .page { padding: 80px 24px; }
+
+  article {
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 0 16px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+
+  .lede {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.45;
+  }
+
+  .date { font-size: 12px; }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+
+  .content :global(*) { margin: 0; }
+
+  .content :global(h2) {
+    margin-top: 16px;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .content :global(h3) {
+    margin-top: 8px;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .content :global(ul),
+  .content :global(ol) { padding-left: 24px; }
+
+  .content :global(li + li) { margin-top: 6px; }
+
+  .content :global(blockquote) {
+    padding-left: 20px;
+    border-left: 1px solid #000;
+  }
+
+  .content :global(blockquote > * + *) { margin-top: 12px; }
+
+  .content :global(code) {
+    font-family: var(--mono);
+    font-size: 0.85em;
+    background: #f2f2f2;
+    padding: 0.1em 0.3em;
+  }
+
+  .content :global(pre) {
+    padding: 20px 24px;
+    background: #f2f2f2 !important;
+    color: #000 !important;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .content :global(pre code) {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+  }
+
+  .content :global(pre span) { color: inherit !important; }
+
+  .content :global(hr) {
+    border: 0;
+    border-top: 1px solid #000;
+  }
+
+  .content :global(img) { height: auto; }
+
+  @media (max-width: 600px) {
+    .page { padding: 40px 20px 64px; }
+    h1 { font-size: 38px; }
+    .lede { font-size: 19px; }
+    .content { font-size: 17px; }
+  }
+</style>

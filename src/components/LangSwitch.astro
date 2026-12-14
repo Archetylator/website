@@ -1,0 +1,44 @@
+---
+import { LANGS, localePath, t, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+  /** Path after the language prefix, e.g. "" (home) or "/cv". */
+  path: string;
+}
+
+const { lang, path } = Astro.props;
+---
+
+<nav class="lang mono" aria-label={t[lang].langNav}>
+  {
+    LANGS.map((l) => (
+      <a href={localePath(l, path)} lang={l} hreflang={l} aria-current={l === lang ? "page" : undefined}>
+        {l.toUpperCase()}
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .lang {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .lang a {
+    padding: 8px 4px;
+    text-decoration: none;
+    opacity: var(--muted);
+  }
+
+  .lang a:hover { opacity: 1; }
+
+  .lang a[aria-current="page"] {
+    text-decoration: underline;
+    opacity: 1;
+  }
+</style>

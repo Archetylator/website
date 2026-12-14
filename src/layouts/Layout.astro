@@ -1,0 +1,108 @@
+---
+import avatar from "../assets/avatar.jpg";
+import "../styles/fonts.css";
+import { SITE_URL, t, type Lang } from "../i18n";
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: Lang;
+}
+
+const { title, description = "", lang = "pl" } = Astro.props;
+const name = t[lang].name;
+const pageTitle = title ? `${title} · ${name}` : name;
+// Pages build to .html files; their public URLs have no extension.
+const pagePath = Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/(.)\/$/, "$1");
+const pageUrl = new URL(pagePath, SITE_URL).href;
+const ogImageUrl = new URL(avatar.src, SITE_URL).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      window.addEventListener("load", () => {
+        const loadAnalytics = () => {
+          const script = document.createElement("script");
+          script.src = "https://scripts.simpleanalyticscdn.com/latest.js";
+          script.async = true;
+          script.dataset.skipDnt = "true";
+          document.head.append(script);
+        };
+
+        if ("requestIdleCallback" in window) {
+          window.requestIdleCallback(loadAnalytics);
+        } else {
+          window.setTimeout(loadAnalytics, 1500);
+        }
+      });
+    </script>
+    <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif" alt="" referrerpolicy="no-referrer-when-downgrade" /></noscript>
+    <style is:global>
+      :root {
+        --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+        --muted: 0.62;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        /* Firefox, Chrome, Edge */
+        scrollbar-width: thin;
+        scrollbar-color: #000 #fff;
+      }
+
+      /* Safari */
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-track { background: #fff; border-left: 1px solid #000; }
+      ::-webkit-scrollbar-thumb { background: #000; border: 2px solid #fff; border-left-width: 3px; }
+      ::-webkit-scrollbar-thumb:hover { border-width: 1px 1px 1px 2px; }
+
+      body {
+        margin: 0;
+        background: #fff;
+        color: #000;
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      a {
+        color: #000;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+      }
+
+      a:focus-visible {
+        outline: 2px solid #000;
+        outline-offset: 2px;
+      }
+
+      img { max-width: 100%; }
+
+      .mono { font-family: var(--mono); }
+      .muted { opacity: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

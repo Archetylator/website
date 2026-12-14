@@ -1,0 +1,318 @@
+---
+import { Image } from "astro:assets";
+import portrait from "../assets/portrait.png";
+import LangSwitch from "./LangSwitch.astro";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, formatDate, localePath, t, type Lang } from "../i18n";
+import { excerpt, getPosts } from "../posts";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const s = t[lang];
+const [latest] = (await getPosts()).filter((post) => post.data.lang === lang);
+const [emailUser, emailDomain] = EMAIL.split("@");
+---
+
+<div class="page">
+  <LangSwitch lang={lang} path="" />
+
+  <main class="frame">
+    <div class:list={["grid", { "no-blog": !latest }]}>
+      <a class="tile contact" href={`mailto:${EMAIL}`}>
+        <Image
+          src={portrait}
+          alt={s.name}
+          width={560}
+          widths={[144, 360, 560]}
+          sizes="(max-width: 900px) 72px, 280px"
+          format="webp"
+          loading="eager"
+        />
+        <div class="contact-text">
+          <div class="muted contact-name">{s.name}</div>
+          <div class="contact-email">{emailUser}@<wbr />{emailDomain} ↗</div>
+        </div>
+      </a>
+
+      <a class="tile cv" href={localePath(lang, "/cv")}>
+        <div class="stack-14">
+          <h1 class="headline">{s.headline}</h1>
+          <p class="subline">{s.subline}</p>
+        </div>
+        <div class="tile-foot">
+          <p class="muted interest">{s.interest}</p>
+          <span class="action">{s.cvLink}</span>
+        </div>
+      </a>
+
+      {
+        latest && (
+          <section class="tile blog" aria-label={s.blog}>
+            <div class="stack-14">
+              <a class="post-title" href={`/blog/${latest.id}`}>{latest.data.title}</a>
+              <p class="muted post-excerpt">{excerpt(latest)}</p>
+            </div>
+            <div class="tile-foot">
+              <time class="mono muted date" datetime={formatDate(latest.data.date)}>{formatDate(latest.data.date)}</time>
+              <a class="action all-posts" href="/blog">{s.allPosts}</a>
+            </div>
+          </section>
+        )
+      }
+
+      <div class="tile note">
+        <p>{s.note}</p>
+      </div>
+
+      <a class="tile social github" href={GITHUB_URL} rel="me">GitHub ↗</a>
+      <a class="tile social linkedin" href={LINKEDIN_URL} rel="me">LinkedIn ↗</a>
+    </div>
+  </main>
+</div>
+
+<style>
+  .page {
+    min-height: 100vh;
+    padding: 40px 24px 64px;
+  }
+
+  .page > :global(.lang) {
+    max-width: 1100px;
+    margin: 0 auto 16px;
+  }
+
+  /* Lines between tiles are borders (snapped to whole device pixels, unlike a grid gap,
+     which can render 1px or 2px at fractional display scaling). Each tile draws its right
+     and bottom border; the frame clips the ones on the outer edge. */
+  .frame {
+    max-width: 1100px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .grid {
+    margin: 0 -1px -1px 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "contact cv cv cv"
+      "contact blog blog note"
+      "contact github linkedin note";
+  }
+
+  .grid.no-blog {
+    grid-template-areas:
+      "contact cv cv cv"
+      "contact note note github"
+      "contact note note linkedin";
+  }
+
+  .tile {
+    border: solid #000;
+    border-width: 0 1px 1px 0;
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    padding: 32px 40px;
+  }
+
+  a.tile:focus-visible { outline-offset: -4px; }
+
+  p { margin: 0; }
+
+  .stack-14 {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .tile-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+
+  .action {
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  a.tile:hover .action,
+  .all-posts:hover { text-decoration: underline; }
+
+  /* Contact */
+  .contact {
+    grid-area: contact;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact img {
+    display: block;
+    width: 100%;
+    height: 340px;
+    margin-top: 16px;
+    object-fit: contain;
+  }
+
+  .contact-text {
+    flex: 1;
+    padding: 20px 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .contact-name { font-size: 14px; }
+
+  .contact-email {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .contact:hover .contact-email { text-decoration: underline; }
+
+  /* CV */
+  .cv {
+    grid-area: cv;
+    padding-top: 36px;
+    padding-bottom: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .headline {
+    margin: 0;
+    font-size: 60px;
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+
+  .subline {
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .interest {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  /* Blog */
+  .blog {
+    grid-area: blog;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  .post-title {
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    text-decoration: none;
+  }
+
+  .post-title:hover { text-decoration: underline; }
+
+  .post-excerpt {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .date { font-size: 12px; }
+
+  /* Note */
+  .note {
+    grid-area: note;
+    padding: 28px 40px;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  /* Social */
+  .social {
+    padding: 24px 40px;
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  .social:hover { text-decoration: underline; }
+  .github { grid-area: github; }
+  .linkedin { grid-area: linkedin; }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        "cv cv"
+        "contact contact"
+        "blog blog"
+        "note note"
+        "github linkedin";
+    }
+
+    .grid.no-blog {
+      grid-template-areas:
+        "cv cv"
+        "contact contact"
+        "note note"
+        "github linkedin";
+    }
+
+    .tile { padding: 28px 24px; }
+
+    .contact {
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 24px 16px 16px;
+    }
+
+    .contact img {
+      flex: 0 0 auto;
+      width: 72px;
+      height: 72px;
+      margin: 0;
+    }
+
+    .contact-text {
+      min-width: 0;
+      padding: 0;
+      gap: 4px;
+    }
+
+    .contact-email { font-size: 18px; }
+
+    .cv { gap: 28px; }
+    .headline { font-size: 40px; line-height: 1; }
+    .subline { font-size: 20px; }
+    .interest, .action { font-size: 15px; }
+
+    .blog { gap: 24px; }
+    .post-title { font-size: 28px; line-height: 1.08; letter-spacing: -0.02em; }
+    .post-excerpt { font-size: 16px; }
+
+    .note { font-size: 16px; }
+    .social { padding: 24px; font-size: 19px; }
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 16px 0 24px; }
+    .page > :global(.lang) { margin: 0 20px 8px; }
+  }
+</style>

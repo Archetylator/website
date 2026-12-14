@@ -1,0 +1,44 @@
+---
+import { localePath, t, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+  /** Current page name: the page's h1 with `heading`, a link with `href`, else plain text. */
+  current: string;
+  heading?: boolean;
+  href?: string;
+}
+
+const { lang, current, heading = false, href } = Astro.props;
+---
+
+<nav class="crumbs mono" aria-label={t[lang].breadcrumb}>
+  <a class="muted" href={localePath(lang)}>{t[lang].home}</a><span class="muted" aria-hidden="true"> / </span>{
+    heading ? <h1>{current}</h1> : href ? <a href={href}>{current}</a> : <span aria-current="page">{current}</span>
+  }
+</nav>
+
+<style>
+  .crumbs {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  a {
+    padding: 6px 0;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    opacity: 1;
+  }
+
+  h1 {
+    display: inline;
+    margin: 0;
+    font-size: inherit;
+    font-weight: 400;
+  }
+</style>

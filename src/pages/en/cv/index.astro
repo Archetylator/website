@@ -1,0 +1,9 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Cv from "../../../components/Cv.astro";
+import { cv } from "../../../cv";
+---
+
+<Layout lang="en" title={cv.en.title} description={cv.en.description}>
+  <Cv lang="en" />
+</Layout>
