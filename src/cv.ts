@@ -31,7 +31,7 @@ export const cv: Record<Lang, Cv> = {
     description: "CV — Marcin Syngajewski, Senior Software Engineer.",
     role: "Senior Software Engineer",
     location: "Dimitrovgrad, Bułgaria",
-    intro: "Od ponad 10 lat tworzę aplikacje webowe, najczęściej w Ruby on Rails. Lubię zamieniać luźne pomysły w proste, przemyślane produkty, które łatwo rozwijać dalej. Najlepiej pracuje mi się, gdy mam wpływ na całość — od rozmowy o potrzebach, przez kod, po wdrożenie.",
+    intro: "Od ponad 10 lat tworzę aplikacje webowe, najczęściej w Ruby on Rails. Pracuję elastycznie, od szybkiego eksperymentowania po dokładnie zaplanowane wdrożenia, zależnie od potrzeb projektu. Dobrze odnajduję się zarówno w małych, jak i większych zespołach, od lat pracuję zdalnie. W komunikacji stawiam na konkret i życzliwość.",
     labels: { experience: "Doświadczenie", skills: "Umiejętności", languages: "Języki" },
     jobs: [
       {
@@ -67,7 +67,7 @@ export const cv: Record<Lang, Cv> = {
     description: "CV — Marcin Syngajewski, Senior Software Engineer.",
     role: "Senior Software Engineer",
     location: "Dimitrovgrad, Bulgaria",
-    intro: "I've been building web applications for over 10 years, mostly with Ruby on Rails. I enjoy turning loose ideas into simple, well-thought-out products that are easy to keep growing. I work best when I can shape the whole thing — from talking through the needs, to the code, to the release.",
+    intro: "I've been building web applications for over 10 years, mostly with Ruby on Rails. I work flexibly, from quick experimentation to carefully planned rollouts, depending on what the project needs. I do well in both small and larger teams, and I've been working remotely for years. In communication, I focus on being concrete and kind.",
     labels: { experience: "Experience", skills: "Skills", languages: "Languages" },
     jobs: [
       {
@@ -103,7 +103,7 @@ export const cv: Record<Lang, Cv> = {
     description: "CV — Марчин Сингаевски, Senior Software Engineer.",
     role: "Senior Software Engineer",
     location: "Димитровград, България",
-    intro: "Повече от 10 години създавам уеб приложения, най-често с Ruby on Rails. Обичам да превръщам неясни идеи в прости, добре обмислени продукти, които лесно се развиват. Работя най-добре, когато мога да влияя на цялото — от разговора за нуждите, през кода, до внедряването.",
+    intro: "Повече от 10 години създавам уеб приложения, най-често с Ruby on Rails. Работя гъвкаво — от бързо експериментиране до грижливо планирани внедрявания, според нуждите на проекта. Справям се добре както в малки, така и в по-големи екипи, от години работя дистанционно. В комуникацията залагам на конкретика и любезност.",
     labels: { experience: "Опит", skills: "Умения", languages: "Езици" },
     jobs: [
       {
