@@ -60,7 +60,7 @@ export const cv: Record<Lang, Cv> = {
       },
     ],
     skills: SKILLS,
-    languages: ["Polski — ojczysty", "Angielski", "Bułgarski"],
+    languages: ["Polski", "Angielski", "Bułgarski"],
   },
   en: {
     title: "CV",
@@ -96,7 +96,7 @@ export const cv: Record<Lang, Cv> = {
       },
     ],
     skills: SKILLS,
-    languages: ["Polish — native", "English", "Bulgarian"],
+    languages: ["Polish", "English", "Bulgarian"],
   },
   bg: {
     title: "CV",
@@ -132,6 +132,6 @@ export const cv: Record<Lang, Cv> = {
       },
     ],
     skills: SKILLS,
-    languages: ["Полски — роден", "Английски", "Български"],
+    languages: ["Полски", "Английски", "Български"],
   },
 };
