@@ -6,6 +6,7 @@ export const SITE_URL = "https://syngajewski.com";
 export const EMAIL = "marcin@syngajewski.com";
 export const GITHUB_URL = "https://github.com/Archetylator";
 export const LINKEDIN_URL = "https://linkedin.com/in/marcin-syngajewski";
+export const SHAPEBIT_URL = "https://shapebit.software";
 
 /** Path prefix for a language: "" for pl, "/en", "/bg". */
 export const prefix = (lang: Lang) => (lang === "pl" ? "" : `/${lang}`);
@@ -33,6 +34,8 @@ export const t = {
     breadcrumb: "Ścieżka",
     cv: "CV",
     downloadPdf: "Pobierz PDF ↓",
+    project: "Własny OS",
+    projectTagline: "System operacyjny, jaki zawsze chciałem mieć.",
   },
   en: {
     name: "Marcin Syngajewski",
@@ -51,6 +54,8 @@ export const t = {
     breadcrumb: "Breadcrumb",
     cv: "CV",
     downloadPdf: "Download PDF ↓",
+    project: "My own OS",
+    projectTagline: "The operating system I always wanted.",
   },
   bg: {
     name: "Марчин Сингаевски",
@@ -69,5 +74,7 @@ export const t = {
     breadcrumb: "Навигация",
     cv: "CV",
     downloadPdf: "Изтегли PDF ↓",
+    project: "Собствена ОС",
+    projectTagline: "Операционната система, която винаги съм искал.",
   },
 } satisfies Record<Lang, Record<string, string>>;

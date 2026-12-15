@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import portrait from "../assets/portrait.png";
 import LangSwitch from "./LangSwitch.astro";
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, formatDate, localePath, t, type Lang } from "../i18n";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, SHAPEBIT_URL, formatDate, localePath, t, type Lang } from "../i18n";
 import { excerpt, getPosts } from "../posts";
 
 interface Props {
@@ -68,6 +68,12 @@ const [emailUser, emailDomain] = EMAIL.split("@");
 
       <a class="tile social github" href={GITHUB_URL} rel="me">GitHub ↗</a>
       <a class="tile social linkedin" href={LINKEDIN_URL} rel="me">LinkedIn ↗</a>
+
+      <a class="tile project" href={SHAPEBIT_URL}>
+        <span class="project-label">{s.project}</span>
+        <span class="project-name">shapebit.software ↗</span>
+        <span class="project-tagline">{s.projectTagline}</span>
+      </a>
     </div>
   </main>
 </div>
@@ -99,14 +105,14 @@ const [emailUser, emailDomain] = EMAIL.split("@");
     grid-template-areas:
       "contact cv cv cv"
       "contact blog blog note"
-      "contact github linkedin note";
+      "contact github linkedin project";
   }
 
   .grid.no-blog {
     grid-template-areas:
       "contact cv cv cv"
-      "contact note note github"
-      "contact note note linkedin";
+      "contact note note note"
+      "contact github linkedin project";
   }
 
   .tile {
@@ -255,6 +261,34 @@ const [emailUser, emailDomain] = EMAIL.split("@");
   .github { grid-area: github; }
   .linkedin { grid-area: linkedin; }
 
+  /* Project */
+  .project {
+    grid-area: project;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .project-label {
+    font-size: 12px;
+    opacity: 0.85;
+  }
+
+  .project-name {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .project:hover .project-name { text-decoration: underline; }
+
+  .project-tagline {
+    font-size: 14px;
+    line-height: 1.4;
+    opacity: 0.9;
+  }
+
   @media (max-width: 900px) {
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -263,7 +297,8 @@ const [emailUser, emailDomain] = EMAIL.split("@");
         "contact contact"
         "blog blog"
         "note note"
-        "github linkedin";
+        "github linkedin"
+        "project project";
     }
 
     .grid.no-blog {
@@ -271,7 +306,8 @@ const [emailUser, emailDomain] = EMAIL.split("@");
         "cv cv"
         "contact contact"
         "note note"
-        "github linkedin";
+        "github linkedin"
+        "project project";
     }
 
     .tile { padding: 28px 24px; }
@@ -309,6 +345,8 @@ const [emailUser, emailDomain] = EMAIL.split("@");
 
     .note { font-size: 16px; }
     .social { padding: 24px; font-size: 19px; }
+    .project { padding: 24px; }
+    .project-name { font-size: 20px; }
   }
 
   @media (max-width: 600px) {
