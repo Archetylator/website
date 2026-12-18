@@ -34,7 +34,7 @@ export const t = {
     breadcrumb: "Ścieżka",
     cv: "CV",
     downloadPdf: "Pobierz PDF ↓",
-    project: "Własny OS",
+    project: "Autorski system operacyjny",
     projectTagline: "System operacyjny, jaki zawsze chciałem mieć.",
   },
   en: {
@@ -54,7 +54,7 @@ export const t = {
     breadcrumb: "Breadcrumb",
     cv: "CV",
     downloadPdf: "Download PDF ↓",
-    project: "My own OS",
+    project: "Custom-built operating system",
     projectTagline: "The operating system I always wanted.",
   },
   bg: {
@@ -74,7 +74,7 @@ export const t = {
     breadcrumb: "Навигация",
     cv: "CV",
     downloadPdf: "Изтегли PDF ↓",
-    project: "Собствена ОС",
+    project: "Авторска операционна система",
     projectTagline: "Операционната система, която винаги съм искал.",
   },
 } satisfies Record<Lang, Record<string, string>>;
